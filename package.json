@@ -16,7 +16,10 @@
   },
   "license": "MIT",
   "author": "Crescera Systems",
-  "repository": "github:crescerasystems/mcp-setup-tool",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/crescerasystems/mcp-setup-tool.git"
+  },
   "homepage": "https://tuckertech7.gumroad.com/l/MCPSetupTool",
   "keywords": [
     "mcp",
