@@ -1,0 +1,346 @@
+{
+  "_meta": {
+    "pack": "MCP Setup Tool (OSS)",
+    "version": "0.1.0",
+    "verified_on": "2026-06-17",
+    "note": "Open-source source of truth for install.js. The 6 FREE (zero-config, no-API-key) servers ship with full, ready-to-install config blocks. The 18 PRO servers ship metadata only (name, description, status, archived/replacement info) so --list and --check stay complete for all 24 servers, but the installer will NOT write a config for them — it prints an upsell to the verified Pro pack instead. Remote servers use {\"type\":\"http\",\"url\":...} for Claude Code/Desktop and {\"url\":...} for Cursor.",
+    "pro_pack_url": "https://tuckertech7.gumroad.com/l/MCPSetupTool",
+    "client_files": {
+      "claude-code-project": ".mcp.json (project root, checked into git)",
+      "claude-desktop": "claude_desktop_config.json (macOS: ~/Library/Application Support/Claude/, Windows: %APPDATA%\\Claude\\)",
+      "cursor-global": "~/.cursor/mcp.json",
+      "cursor-project": ".cursor/mcp.json (repo root)"
+    }
+  },
+  "archived_packages": [
+    {
+      "match": "@modelcontextprotocol/server-postgres",
+      "label": "official Postgres reference server",
+      "reason": "Archived upstream (moved out of the modelcontextprotocol/servers repo). Unmaintained.",
+      "replacement_id": "postgres",
+      "fix": "Switch to crystaldba/postgres-mcp (uvx postgres-mcp). The verified config is in the Pro pack."
+    },
+    {
+      "match": "@modelcontextprotocol/server-github",
+      "label": "official GitHub reference server",
+      "reason": "Archived upstream. GitHub now ships an official hosted remote server.",
+      "replacement_id": "github",
+      "fix": "Switch to the hosted remote: { \"type\": \"http\", \"url\": \"https://api.githubcopilot.com/mcp/\" } (Cursor: drop the type key). The verified config is in the Pro pack."
+    },
+    {
+      "match": "@modelcontextprotocol/server-slack",
+      "label": "official Slack reference server",
+      "reason": "Archived upstream. Slack now ships an official hosted remote server.",
+      "replacement_id": "slack",
+      "fix": "Switch to the hosted remote: { \"type\": \"http\", \"url\": \"https://mcp.slack.com/mcp\" } (Cursor: drop the type key). The verified config is in the Pro pack."
+    },
+    {
+      "match": "@modelcontextprotocol/server-sentry",
+      "label": "official Sentry reference server",
+      "reason": "Archived upstream. Sentry now ships an official hosted remote server.",
+      "replacement_id": "sentry",
+      "fix": "Switch to the hosted remote: { \"type\": \"http\", \"url\": \"https://mcp.sentry.dev/mcp\" } (Cursor: drop the type key). The verified config is in the Pro pack."
+    },
+    {
+      "match": "@modelcontextprotocol/server-brave-search",
+      "label": "official Brave Search reference server",
+      "reason": "Archived upstream. Brave now ships its own official package.",
+      "replacement_id": "brave-search",
+      "fix": "Switch to @brave/brave-search-mcp-server. The verified config is in the Pro pack."
+    },
+    {
+      "match": "@modelcontextprotocol/server-puppeteer",
+      "label": "official Puppeteer reference server",
+      "reason": "Archived upstream. Playwright is the maintained successor.",
+      "replacement_id": "playwright",
+      "fix": "Switch to @playwright/mcp@latest (the Playwright server). The verified config is in the Pro pack."
+    },
+    {
+      "match": "@modelcontextprotocol/server-gdrive",
+      "label": "official Google Drive reference server",
+      "reason": "Archived upstream. Known bug: OAuth token expires hourly with no refresh. No maintained first-party successor; use a community fork.",
+      "replacement_id": "google-drive",
+      "fix": "No maintained official replacement exists. Use a community fork (e.g. piotr-agier/google-drive-mcp). The Pro pack ships the labeled entry + notes."
+    },
+    {
+      "match": "@modelcontextprotocol/server-sqlite",
+      "label": "official SQLite reference server (npm form)",
+      "reason": "Archived upstream. The Python mcp-server-sqlite package still installs/runs but no maintained first-party successor exists.",
+      "replacement_id": "sqlite",
+      "fix": "No maintained first-party replacement exists. The Pro pack ships the working (uvx mcp-server-sqlite) form, clearly labeled archived."
+    },
+    {
+      "match": "mcp-server-sqlite",
+      "label": "SQLite reference server",
+      "reason": "Underlying official reference repo is archived (the package still installs/runs).",
+      "replacement_id": "sqlite",
+      "fix": "No maintained first-party replacement exists; this is the working form. The Pro pack ships the verified entry."
+    }
+  ],
+  "servers": [
+    {
+      "id": "filesystem",
+      "name": "Filesystem",
+      "tier": "free",
+      "what": "Read, write, and search files in directories you explicitly allow.",
+      "status": "official-active",
+      "verified": "github.com/modelcontextprotocol/servers (src/filesystem) on 2026-06-17",
+      "prereqs": "Node.js 18+. Edit the args to list the directories you want to expose.",
+      "transport": "stdio",
+      "config": {
+        "command": "npx",
+        "args": ["-y", "@modelcontextprotocol/server-filesystem", "/path/to/allowed/dir1", "/path/to/allowed/dir2"]
+      }
+    },
+    {
+      "id": "fetch",
+      "name": "Fetch",
+      "tier": "free",
+      "what": "Fetch a URL and return its contents as clean markdown for the model.",
+      "status": "official-active",
+      "verified": "github.com/modelcontextprotocol/servers (src/fetch) + pypi.org/project/mcp-server-fetch on 2026-06-17",
+      "prereqs": "Python with uv/uvx installed (pip install uv). No API key.",
+      "transport": "stdio",
+      "config": {
+        "command": "uvx",
+        "args": ["mcp-server-fetch"]
+      }
+    },
+    {
+      "id": "memory",
+      "name": "Memory",
+      "tier": "free",
+      "what": "Persistent knowledge-graph memory the model can read/write across sessions.",
+      "status": "official-active",
+      "verified": "github.com/modelcontextprotocol/servers (src/memory) on 2026-06-17",
+      "prereqs": "Node.js 18+. Optional MEMORY_FILE_PATH to choose where the graph is stored.",
+      "transport": "stdio",
+      "config": {
+        "command": "npx",
+        "args": ["-y", "@modelcontextprotocol/server-memory"]
+      }
+    },
+    {
+      "id": "time",
+      "name": "Time",
+      "tier": "free",
+      "what": "Current time and timezone conversion tools.",
+      "status": "official-active",
+      "verified": "github.com/modelcontextprotocol/servers (src/time) on 2026-06-17",
+      "prereqs": "Python with uv/uvx installed. No API key.",
+      "transport": "stdio",
+      "config": {
+        "command": "uvx",
+        "args": ["mcp-server-time"]
+      }
+    },
+    {
+      "id": "git",
+      "name": "Git",
+      "tier": "free",
+      "what": "Read, search, and manipulate a local Git repository (status, diff, log, commit).",
+      "status": "official-active",
+      "verified": "github.com/modelcontextprotocol/servers (src/git) on 2026-06-17",
+      "prereqs": "Python with uv/uvx installed. Point --repository at your repo.",
+      "transport": "stdio",
+      "config": {
+        "command": "uvx",
+        "args": ["mcp-server-git", "--repository", "/path/to/your/repo"]
+      }
+    },
+    {
+      "id": "sequentialthinking",
+      "name": "Sequential Thinking",
+      "tier": "free",
+      "what": "A scratchpad tool for step-by-step structured reasoning.",
+      "status": "official-active",
+      "verified": "github.com/modelcontextprotocol/servers (src/sequentialthinking) on 2026-06-17",
+      "prereqs": "Node.js 18+. No API key.",
+      "transport": "stdio",
+      "config": {
+        "command": "npx",
+        "args": ["-y", "@modelcontextprotocol/server-sequentialthinking"]
+      }
+    },
+    {
+      "id": "github",
+      "name": "GitHub",
+      "tier": "pro",
+      "what": "Work with GitHub repos, issues, PRs, and code search directly.",
+      "status": "official-active",
+      "verified": "github.com/github/github-mcp-server on 2026-06-17",
+      "prereqs": "Remote server uses OAuth on first connect (no token in config). For the Docker/local fallback set GITHUB_PERSONAL_ACCESS_TOKEN.",
+      "transport": "remote-http"
+    },
+    {
+      "id": "postgres",
+      "name": "PostgreSQL",
+      "tier": "pro",
+      "what": "Query Postgres, plus index tuning, EXPLAIN analysis, and DB health checks.",
+      "status": "community-active",
+      "verified": "github.com/crystaldba/postgres-mcp on 2026-06-17 (replaces archived @modelcontextprotocol/server-postgres)",
+      "prereqs": "uv/uvx installed. Set DATABASE_URI to your connection string. Use --access-mode=restricted for read-only safety.",
+      "transport": "stdio"
+    },
+    {
+      "id": "sqlite",
+      "name": "SQLite",
+      "tier": "pro",
+      "what": "Run SQL queries against a local SQLite database file.",
+      "status": "archived",
+      "verified": "github.com/modelcontextprotocol/servers-archived (src/sqlite) + pypi.org/project/mcp-server-sqlite on 2026-06-17",
+      "prereqs": "uv/uvx installed. Point --db-path at your .db file. NOTE: official reference repo is archived; package still installs and runs.",
+      "transport": "stdio"
+    },
+    {
+      "id": "supabase",
+      "name": "Supabase",
+      "tier": "pro",
+      "what": "Inspect Supabase projects: tables, SQL, config, and branches.",
+      "status": "official-active",
+      "verified": "github.com/supabase-community/supabase-mcp + supabase.com/docs (MCP) on 2026-06-17",
+      "prereqs": "Local stdio: set SUPABASE_ACCESS_TOKEN (personal access token) and --project-ref. --read-only strongly recommended. A hosted remote at https://mcp.supabase.com/mcp also exists (OAuth).",
+      "transport": "stdio"
+    },
+    {
+      "id": "stripe",
+      "name": "Stripe",
+      "tier": "pro",
+      "what": "Work with Stripe: customers, payments, products, invoices, and more.",
+      "status": "official-active",
+      "verified": "github.com/stripe/agent-toolkit (tools/modelcontextprotocol) + docs.stripe.com/mcp on 2026-06-17",
+      "prereqs": "Use a RESTRICTED Stripe secret key (the key governs which tools work). A hosted remote at https://mcp.stripe.com (OAuth) also exists.",
+      "transport": "stdio"
+    },
+    {
+      "id": "notion",
+      "name": "Notion",
+      "tier": "pro",
+      "what": "Read and write Notion pages, databases, and content.",
+      "status": "official-active",
+      "verified": "github.com/makenotion/notion-mcp-server + developers.notion.com/docs/mcp on 2026-06-17",
+      "prereqs": "Local stdio: create a Notion integration, share pages with it, set NOTION_TOKEN (starts ntn_). A hosted remote at https://mcp.notion.com/mcp (OAuth) also exists and is Notion's recommended path.",
+      "transport": "stdio"
+    },
+    {
+      "id": "linear",
+      "name": "Linear",
+      "tier": "pro",
+      "what": "Find, create, and update Linear issues, projects, and comments.",
+      "status": "official-active",
+      "verified": "linear.app/docs/mcp on 2026-06-17",
+      "prereqs": "Hosted remote, OAuth on first connect. No token in config. Use the mcp-remote bridge for clients without native remote support.",
+      "transport": "remote-http"
+    },
+    {
+      "id": "slack",
+      "name": "Slack",
+      "tier": "pro",
+      "what": "Search Slack messages and take actions on your behalf.",
+      "status": "official-active",
+      "verified": "docs.slack.dev (Slack MCP server) + slack.com/blog on 2026-06-17. Archived @modelcontextprotocol/server-slack still works but is unmaintained.",
+      "prereqs": "Official hosted remote at https://mcp.slack.com/mcp uses OAuth. For the legacy local server set SLACK_BOT_TOKEN (xoxb-) and SLACK_TEAM_ID (T...).",
+      "transport": "remote-http"
+    },
+    {
+      "id": "sentry",
+      "name": "Sentry",
+      "tier": "pro",
+      "what": "Triage Sentry issues, inspect stack traces, and run root-cause analysis.",
+      "status": "official-active",
+      "verified": "github.com/getsentry/sentry-mcp + docs.sentry.io on 2026-06-17 (replaces archived @modelcontextprotocol/server-sentry)",
+      "prereqs": "Hosted remote, OAuth on first connect. No token in config. Use the mcp-remote bridge for clients without native remote support.",
+      "transport": "remote-http"
+    },
+    {
+      "id": "playwright",
+      "name": "Playwright",
+      "tier": "pro",
+      "what": "Drive a real browser: navigate, click, type, snapshot, screenshot.",
+      "status": "official-active",
+      "verified": "github.com/microsoft/playwright-mcp on 2026-06-17 (recommended replacement for the archived Puppeteer server)",
+      "prereqs": "Node.js 18+. First run downloads a browser. Add --headless for CI.",
+      "transport": "stdio"
+    },
+    {
+      "id": "brave-search",
+      "name": "Brave Search",
+      "tier": "pro",
+      "what": "Web, news, image, and video search via the Brave Search API.",
+      "status": "official-active",
+      "verified": "github.com/brave/brave-search-mcp-server on 2026-06-17 (replaces archived @modelcontextprotocol/server-brave-search)",
+      "prereqs": "Get a free BRAVE_API_KEY from brave.com/search/api.",
+      "transport": "stdio"
+    },
+    {
+      "id": "exa",
+      "name": "Exa Search",
+      "tier": "pro",
+      "what": "AI-optimized neural web search and content retrieval.",
+      "status": "official-active",
+      "verified": "github.com/exa-labs/exa-mcp-server on 2026-06-17",
+      "prereqs": "Get an EXA_API_KEY from dashboard.exa.ai. A hosted remote at https://mcp.exa.ai/mcp?exaApiKey=KEY also exists.",
+      "transport": "stdio"
+    },
+    {
+      "id": "vercel",
+      "name": "Vercel",
+      "tier": "pro",
+      "what": "Search Vercel docs, manage projects/deployments, analyze deploy logs.",
+      "status": "official-active",
+      "verified": "vercel.com/docs/agent-resources/vercel-mcp on 2026-06-17",
+      "prereqs": "Hosted remote, OAuth on first connect. No token in config. Use the mcp-remote bridge for clients without native remote support.",
+      "transport": "remote-http"
+    },
+    {
+      "id": "cloudflare-docs",
+      "name": "Cloudflare Docs",
+      "tier": "pro",
+      "what": "Search up-to-date Cloudflare documentation in natural language.",
+      "status": "official-active",
+      "verified": "github.com/cloudflare/mcp-server-cloudflare + developers.cloudflare.com/agents on 2026-06-17",
+      "prereqs": "Public remote server, no auth required.",
+      "transport": "remote-http"
+    },
+    {
+      "id": "cloudflare-observability",
+      "name": "Cloudflare Observability",
+      "tier": "pro",
+      "what": "Debug Cloudflare app logs and analytics.",
+      "status": "official-active",
+      "verified": "github.com/cloudflare/mcp-server-cloudflare + developers.cloudflare.com/agents on 2026-06-17",
+      "prereqs": "Remote server, Cloudflare OAuth on first connect.",
+      "transport": "remote-http"
+    },
+    {
+      "id": "google-drive",
+      "name": "Google Drive",
+      "tier": "pro",
+      "what": "Search and read files from Google Drive.",
+      "status": "archived",
+      "verified": "github.com/modelcontextprotocol/servers-archived (src/gdrive) on 2026-06-17",
+      "prereqs": "ARCHIVED official server. Requires a Google Cloud OAuth client (gcp-oauth.keys.json) and a one-time auth run. Known issue: OAuth token expires hourly without refresh; consider a maintained community fork.",
+      "transport": "stdio"
+    },
+    {
+      "id": "gmail",
+      "name": "Gmail",
+      "tier": "pro",
+      "what": "Send, read, search, and manage Gmail messages and labels.",
+      "status": "community",
+      "verified": "github.com/GongRzhe/Gmail-MCP-Server on 2026-06-17 (COMMUNITY, no official Gmail MCP exists)",
+      "prereqs": "Create a Google Cloud OAuth client, enable Gmail API, save gcp-oauth.keys.json, then run: npx @gongrzhe/server-gmail-autoauth-mcp auth. NOTE: repo is community-maintained and was archived 2026-03-03; config still valid.",
+      "transport": "stdio"
+    },
+    {
+      "id": "puppeteer",
+      "name": "Puppeteer (legacy)",
+      "tier": "pro",
+      "what": "Browser automation via Puppeteer (navigate, screenshot, click, eval).",
+      "status": "archived",
+      "verified": "github.com/modelcontextprotocol/servers-archived (src/puppeteer) on 2026-06-17",
+      "prereqs": "ARCHIVED. Included for completeness only. Use Playwright instead for new setups.",
+      "transport": "stdio"
+    }
+  ]
+}

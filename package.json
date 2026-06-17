@@ -1,0 +1,32 @@
+{
+  "name": "mcp-setup-tool",
+  "version": "0.1.0",
+  "description": "One-command MCP installer + config health checker for Claude Code, Claude Desktop, and Cursor. Merges verified server configs into the right file for your client and scans existing configs for archived/dead/malformed entries. Zero dependencies.",
+  "bin": {
+    "mcp-setup-tool": "install.js"
+  },
+  "files": [
+    "install.js",
+    "configs/",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=16"
+  },
+  "license": "MIT",
+  "author": "Crescera Systems",
+  "repository": "github:crescerasystems/mcp-setup-tool",
+  "homepage": "https://tuckertech7.gumroad.com/l/MCPSetupTool",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "claude",
+    "claude-code",
+    "cursor",
+    "claude-desktop",
+    "anthropic",
+    "mcp-server",
+    "config"
+  ]
+}
